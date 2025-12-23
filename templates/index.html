@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>AI Writer - Text Summarizer</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f5fb;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 900px;
+            margin: 30px auto;
+            background: #ffffff;
+            padding: 20px 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        form {
+            margin-top: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            resize: vertical;
+            font-size: 14px;
+        }
+        button {
+            margin-top: 10px;
+            padding: 10px 18px;
+            border: none;
+            border-radius: 8px;
+            background: #4b7bec;
+            color: #fff;
+            font-size: 15px;
+            cursor: pointer;
+        }
+        button:hover {
+            opacity: 0.9;
+        }
+        .result, .history {
+            margin-top: 30px;
+            background: #f9fafc;
+            padding: 15px 20px;
+            border-radius: 10px;
+        }
+        .metrics p {
+            margin: 4px 0;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>🧠 AI Writer – Text Summarization</h1>
+    <p>Paste any long article below and get a concise summary.</p>
+
+    <form method="POST">
+        <label for="article">Enter Article:</label>
+        <textarea id="article" name="article" rows="12" placeholder="Paste your article here...">{{ article_text }}</textarea>
+        <button type="submit">Summarize</button>
+    </form>
+
+    {% if summary %}
+    <div class="result">
+        <h2>Summary</h2>
+        <p>{{ summary }}</p>
+        <div class="metrics">
+            <p><strong>Word Count:</strong> {{ word_count }}</p>
+            <p><strong>Readability Score (Flesch):</strong> {{ "%.2f"|format(readability) }}</p>
+        </div>
+    </div>
+    {% endif %}
+
+    {% if history %}
+    <div class="history">
+        <h2>Summary History</h2>
+        <ul>
+            {% for item in history[:5] %}
+            <li>
+                <strong>{{ item.timestamp }}</strong><br>
+                <em>Article Preview:</em> {{ item.article_preview }}...<br>
+                <em>Summary:</em> {{ item.summary }}
+                <hr>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+</div>
+</body>
+</html>
